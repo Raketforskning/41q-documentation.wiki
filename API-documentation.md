@@ -1,0 +1,132 @@
+# 41Q API documentation
+This document describes how the API for the 41Q Personality Test website can be accessed and used.
+
+## 1. Access
+
+Access is currently manually granted by the 41Q team. The Client ID and Client Secret will manually be sent to you.
+
+There are currently no hard limits for requests, but soft limits may apply.
+
+## 2. General request information
+
+### 2.1 Base URL
+
+All endpoints can be reached through `HTTP POST` at the base URL: `https://api.41q.com`, with the API version number specified as first part of the URI. E.g.: `https://api.41q.com/v1`
+
+### 2.2 Input format
+
+All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `https://api.41q.com/v1/questions.json` (_please note that `json` is the only supported format at the moment_).
+
+### 2.3 Base parameters
+All requests should include the following parameters:
+* `client_id` - a unique client ID
+* `client_secret` - a unique and private secret hash key
+* `lang` - preferred language of response (ISO 3166-1 alpha-2, e.g. `se`)
+* `response_format` - preferred format of the response (`json`, `xml` or `html`). _Please note that `json` is the only supported format at the moment_)
+
+## 3. Endpoints 
+
+### 3.1 /questions
+
+Gets all questions.
+
+**Parameters**
+* `count` - the question count to be retrieved (`20` or `41`)
+
+**Request sample**
+
+```JSON
+POST /v1/questions.json HTTP/1.1
+Host: api.41q.com
+{
+  "client_id": "ACLIENTID", 
+  "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
+  "lang": "se", 
+  "response_format": "json", 
+  "count": 20
+}
+```
+
+**Response sample**
+
+```JSON
+{
+    "1": {
+        "no": 1,
+        "question": "At a party, do you",
+        "answers": {
+            "1": {
+                "no": 1,
+                "answer": "interact with many, including strangers",
+                "help": {
+                    "head": "Interact with many, including strangers",
+                    "text": "You become a social butterfly and socialize with as many people as you can."
+                }
+            },
+            "2": {
+                "no": 2,
+                "answer": "interact with a few, known to you",
+                "help": {
+                    "head": "Interact with a few, known to you",
+                    "text": "You choose to mingle only with those people at the party whom you already know and feel comfortable with."
+                }
+            }
+        }
+    },
+    ..
+}
+```
+
+### 3.2 /result
+
+Gets the result from a test.
+
+**Parameters**
+* `q1` - question 1 response
+* `q2` - question 2 response
+* `q..` - question .. response
+* `result_info` - preferred returned information (`profile_code`, `title`, `description`, `jobs`, `famous_people`). Combined with a plus (e.g. `profile_code+title+description`)
+
+**Request sample**
+
+```JSON
+POST /v1/result.json HTTP/1.1
+Host: api.41q.com
+{
+  "client_id": "ACLIENTID", 
+  "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
+  "lang": "se", 
+  "response_format": "json", 
+  "result_info": "profile_code+title+description+jobs+famous_people",
+  "q1": 2,
+  "q2": 1,
+  "q3": 1,
+  ..
+  "q18": 1,
+  "q19": 2,
+  "q20": 2
+}
+```
+
+**Response sample**
+
+```JSON
+{
+    "profile_code": "12345678",
+    "title": "Harmony-seeking Idealist",
+    "description": "Quietly forceful, original and sensitive. [More text]. Likely to be individualistic, rather than leading or following.",
+    "jobs": "Counselors, [more jobs], social workers.",
+    "famous_people": [
+        {"name": "Adam Sandler", "occupation": "actor and comedian"},
+        {"name": "Gillian Anderson", "occupation": "actress"},
+        ..
+        {"name": "Johann Wolfgang von Goethe", "occupation": "poet"}
+    ]
+}
+```
+
+### 3.3 /match
+TBD
+
+### 3.4 /request-count
+TBD
