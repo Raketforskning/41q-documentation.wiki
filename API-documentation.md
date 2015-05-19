@@ -20,7 +20,7 @@ All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `http
 ### 2.3 Base parameters
 All requests should include the following parameters:
 
-Parameter | Data type | Description | 
+Parameter | Data type | Description | Data
 ----------|-----------|-------------|---------
 `client_id` | `string` | a unique client ID | 
 `client_secret` | `string` | a unique and private secret hash key | 
@@ -37,7 +37,7 @@ Gets all questions.
 
 **Parameters**
 
-Parameter | Data type | Description | 
+Parameter | Data type | Description | Data
 ----------|-----------|-------------|---------
 `count` | `int` | the question count to be retrieved | `20` or `41`
 
@@ -91,7 +91,7 @@ Gets the result from a test.
 
 **Parameters**
 
-Parameter | Data type | Description | 
+Parameter | Data type | Description | Data
 ----------|-----------|-------------|---------
 `q1` | `int` | question 1 response | `1` or `2`
 `q2` | `int` | question 2 response | `1` or `2`
