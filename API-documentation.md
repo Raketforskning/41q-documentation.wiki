@@ -19,10 +19,15 @@ All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `http
 
 ### 2.3 Base parameters
 All requests should include the following parameters:
-* `client_id` - a unique client ID
-* `client_secret` - a unique and private secret hash key
-* `lang` - preferred language of response (ISO 3166-1 alpha-2, e.g. `se`)
-* `response_format` - preferred format of the response (`json`, `xml` or `html`). _Please note that `json` is the only supported format at the moment_)
+
+Parameter | Data type | Description | 
+----------|-----------|-------------|---------
+`client_id` | `string` | a unique client ID | 
+`client_secret` | `string` | a unique and private secret hash key | 
+`lang` | `string` | preferred language of response | ISO 3166-1 alpha-2, e.g. `se`
+`response_format` | `string` | preferred format of the response | `json`, `xml` or `html`. _Please note that `json` is the only supported format at the moment_
+
+All parameters are required.
 
 ## 3. Endpoints 
 
@@ -31,7 +36,10 @@ All requests should include the following parameters:
 Gets all questions.
 
 **Parameters**
-* `count` - the question count to be retrieved (`20` or `41`)
+
+Parameter | Data type | Description | 
+----------|-----------|-------------|---------
+`count` | `int` | the question count to be retrieved | `20` or `41`
 
 **Request sample**
 
@@ -82,10 +90,13 @@ Host: api.41q.com
 Gets the result from a test.
 
 **Parameters**
-* `q1` - question 1 response
-* `q2` - question 2 response
-* `q..` - question .. response
-* `result_info` - preferred returned information (`profile_code`, `title`, `description`, `jobs`, `famous_people`). Combined with a plus (e.g. `profile_code+title+description`)
+
+Parameter | Data type | Description | 
+----------|-----------|-------------|---------
+`q1` | `int` | question 1 response | `1` or `2`
+`q2` | `int` | question 2 response | `1` or `2`
+`q..` | `int` | question .. response | `1` or `2` 
+`result_info` | `string` | preferred returned information | `profile_code`, `title`, `description`, `jobs`, `famous_people`. Combined with a plus (e.g. `profile_code+title+description`)
 
 **Request sample**
 
