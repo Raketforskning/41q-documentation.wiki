@@ -23,8 +23,8 @@ All requests should include the following parameters:
 Parameter | Data type | Description | Data
 ----------|-----------|-------------|---------
 `client_id` | `string` | a unique client ID | 
-`client_secret` | `string` | a unique and private secret hash key | 
-`lang` | `string` | preferred language of response | ISO 3166-1 alpha-2, e.g. `se`
+`client_secret` | `string` | a unique and private secret key | 
+`lang` | `string` | preferred language of response | ISO 3166-1 alpha-2, e.g. `en`
 `response_format` | `string` | preferred format of the response | `json`, `xml` or `html`. _Please note that `json` is the only supported format at the moment_
 
 All parameters are required.
@@ -141,3 +141,24 @@ TBD
 
 ### 3.4 /request-count
 TBD
+
+## 4 Errors
+This is a list of the currently implemented error codes. You will get a response similar to this:
+
+```JSON
+{
+    "error": true,
+    "code": 100,
+    "text": "No client_id and client_secret match"
+}
+```
+
+Code | Error | Explanation
+-----|-------|------------
+100 | No client_id and client_secret match | You supplied a client_id and a client_secret that is not registered at our end.
+210 | No client_id supplied | 
+220 | No client_secret supplied | 
+230 | No lang supplied | 
+231 | The supplied lang value is not supported | 
+240 | No response_format supplied | 
+241 | The supplied response_format value is not supported | 
