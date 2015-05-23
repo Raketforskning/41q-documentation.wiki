@@ -40,6 +40,7 @@ Gets all questions.
 Parameter | Data type | Description | Data
 ----------|-----------|-------------|---------
 `count` | `int` | the question count to be retrieved | `20` or `41`
+`response_parts` | `string` | preferred returned information | `question`, `answer`, `help_head`, `help_text`. Combined with a plus (e.g. `question+answer+help_text`)
 
 **Request sample**
 
@@ -51,6 +52,7 @@ Host: api.41q.com
   "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
   "lang": "se", 
   "response_format": "json", 
+  "response_parts": "question+answer+help_head+help_text",
   "count": 20
 }
 ```
@@ -96,7 +98,7 @@ Parameter | Data type | Description | Data
 `q1` | `int` | question 1 response | `1` or `2`
 `q2` | `int` | question 2 response | `1` or `2`
 `q..` | `int` | question .. response | `1` or `2` 
-`result_info` | `string` | preferred returned information | `profile_code`, `title`, `description`, `jobs`, `famous_people`. Combined with a plus (e.g. `profile_code+title+description`)
+`response_parts` | `string` | preferred returned information | `profile_code`, `title`, `description`, `jobs`, `famous_people`. Combined with a plus (e.g. `profile_code+title+description`)
 
 **Request sample**
 
@@ -108,7 +110,7 @@ Host: api.41q.com
   "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
   "lang": "se", 
   "response_format": "json", 
-  "result_info": "profile_code+title+description+jobs+famous_people",
+  "response_parts": "profile_code+title+description+jobs+famous_people",
   "q1": 2,
   "q2": 1,
   "q3": 1,
