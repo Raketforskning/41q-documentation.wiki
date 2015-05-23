@@ -143,7 +143,7 @@ TBD
 TBD
 
 ## 4 Errors
-This is a list of the currently implemented error codes. You will get a response similar to this:
+This is a list of the currently implemented error codes. You will get a response (with HTTP status code `400`) that looks similar to this:
 
 ```JSON
 {
