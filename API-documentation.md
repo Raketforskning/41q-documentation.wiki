@@ -15,7 +15,7 @@ All endpoints can be reached through `HTTP POST` at the base URL: `https://api.4
 
 ### 2.2 Input format
 
-All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `https://api.41q.com/v1/questions.json` (_please note that `json` is the only supported format at the moment_).
+All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `https://api.41q.com/v1/questions.json` (_please note that `json` and `xml` is the only supported format at the moment_).
 
 ### 2.3 Base parameters
 All requests should include the following parameters:
@@ -24,8 +24,8 @@ Parameter | Data type | Description | Data
 ----------|-----------|-------------|---------
 `client_id` | `string` | a unique client ID | 
 `client_secret` | `string` | a unique and private secret key | 
-`lang` | `string` | preferred language of response | ISO 3166-1 alpha-2, e.g. `en`
-`response_format` | `string` | preferred format of the response | `json`, `xml` or `html`. _Please note that `json` is the only supported format at the moment_
+`lang` | `string` | preferred language of response | ISO 3166-1 alpha-2, e.g. `en` or `se`. _Please note that `en` is the only supported language at the moment_
+`response_format` | `string` | preferred format of the response | `json`, `xml` or `html`. _Please note that `json` and `xml` is the only supported format at the moment_
 
 All parameters are required.
 
@@ -44,21 +44,36 @@ Parameter | Data type | Description | Data
 
 **Request sample**
 
+JSON:
 ```JSON
-POST /v1/questions.json HTTP/1.1
-Host: api.41q.com
+POST https://api.41q.com/v1/questions.json
 {
-  "client_id": "ACLIENTID", 
+  "client_id": "YOURCLIENTID", 
   "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
-  "lang": "se", 
+  "lang": "en", 
   "response_format": "json", 
   "response_parts": "question+answer+help_head+help_text",
   "count": 20
 }
 ```
 
+XML:
+```XML
+POST https://api.41q.com/v1/questions.xml
+<?xml version='1.0' standalone='yes'?>
+<request>
+  <client_id>YOURCLIENTID</client_id>
+  <client_secret>d41d8cd98f00b204e9800998ecf8427e</client_secret>
+  <lang>en</lang>
+  <response_format>xml</response_format>
+  <response_parts>question+answer+help_head+help_text</response_parts>
+  <count>20</count>
+</request>
+```
+
 **Response sample**
 
+JSON:
 ```JSON
 {
     "1": {
@@ -87,6 +102,58 @@ Host: api.41q.com
 }
 ```
 
+XML:
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<questions>
+    <question>
+        <no>1</no>
+        <question>At a party, do you</question>
+        <answers>
+            <answer>
+                <no>1</no>
+                <answer>interact with many, including strangers</answer>
+                <help>
+                    <head>Interact with many, including strangers</head>
+                    <text>You become a social butterfly and socialize with as many people as you can.</text>
+                </help>
+            </answer>
+            <answer>
+                <no>2</no>
+                <answer>interact with a few, known to you</answer>
+                <help>
+                    <head>Interact with a few, known to you</head>
+                    <text>You choose to mingle only with those people at the party whom you already know and feel comfortable with.</text>
+                </help>
+            </answer>
+        </answers>
+    </question>
+    <question>
+        <no>2</no>
+        <question>Are you more impressed by</question>
+        <answers>
+            <answer>
+                <no>1</no>
+                <answer>principles</answer>
+                <help>
+                    <head>Principles</head>
+                    <text>You tend to give more weight to reason and logic.</text>
+                </help>
+            </answer>
+            <answer>
+                <no>2</no>
+                <answer>emotions</answer>
+                <help>
+                    <head>Emotions</head>
+                    <text>You tend to be more fascinated by feelings and passions.</text>
+                </help>
+            </answer>
+        </answers>
+    </question>
+    ..
+</questions>
+```
+
 ### 3.2 /result
 
 Gets the result from a test.
@@ -102,13 +169,13 @@ Parameter | Data type | Description | Data
 
 **Request sample**
 
+JSON:
 ```JSON
-POST /v1/result.json HTTP/1.1
-Host: api.41q.com
+POST https://api.41q.com/v1/result.json
 {
-  "client_id": "ACLIENTID", 
+  "client_id": "YOURCLIENTID", 
   "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
-  "lang": "se", 
+  "lang": "en", 
   "response_format": "json", 
   "response_parts": "profile_code+title+description+jobs+famous_people",
   "q1": 2,
@@ -121,8 +188,29 @@ Host: api.41q.com
 }
 ```
 
+XML:
+```XML
+POST https://api.41q.com/v1/result.xml
+<?xml version='1.0' standalone='yes'?>
+<request>
+  <client_id>YOURCLIENTID</client_id>
+  <client_secret>d41d8cd98f00b204e9800998ecf8427e</client_secret>
+  <lang>en</lang>
+  <response_format>xml</response_format>
+  <response_parts>profile_code+title+description+jobs+famous_people</response_parts>
+  <q1>2</q1>
+  <q2>1</q2>
+  <q3>1</q3>
+  ..
+  <q18>1</q18>
+  <q19>2</q19>
+  <q20>2</q20>
+</request>
+```
+
 **Response sample**
 
+JSON:
 ```JSON
 {
     "profile_code": "12345678",
@@ -136,6 +224,32 @@ Host: api.41q.com
         {"name": "Johann Wolfgang von Goethe", "occupation": "poet"}
     ]
 }
+```
+
+XML:
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<result>
+    <profile_code>12345678</profile_code>
+    <title>Harmony-seeking Idealist</title>
+    <description>Quietly forceful, original and sensitive. [More text]. Likely to be individualistic, rather than leading or following.</description>
+    <jobs>Counselors, [more jobs], social workers.</jobs>
+    <famous_people>
+        <person>
+            <name>Adam Sandler</name>
+            <occupation>actor and comedian</occupation>
+        </person>
+        <person>
+            <name>Gillian Anderson</name>
+            <occupation>actress</occupation>
+        </person>
+        ..
+        <person>
+            <name>Johann Wolfgang von Goethe</name>
+            <occupation>poet</occupation>
+        </person>
+    </famous_people>
+</result>
 ```
 
 ### 3.3 /match
@@ -158,6 +272,8 @@ This is a list of the currently implemented error codes. You will get a response
 Code | Error | Explanation
 -----|-------|------------
 100 | No client_id and client_secret match | You supplied a client_id and a client_secret that is not registered at our end.
+200 | No input format supplied | 
+201 | The supplied input format is not supported | 
 210 | No client_id supplied | 
 220 | No client_secret supplied | 
 230 | No lang supplied | 
