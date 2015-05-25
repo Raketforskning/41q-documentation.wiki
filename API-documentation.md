@@ -280,3 +280,5 @@ Code | Error | Explanation
 231 | The supplied lang value is not supported | 
 240 | No response_format supplied | 
 241 | The supplied response_format value is not supported | 
+404 | This URL does not exist | The requested URL does not exist.
+405 | This method is not supported | The request method is not supported. Only POST requests are supported
