@@ -286,5 +286,6 @@ Code | Error | Explanation
 405 | This method is not supported | The request method is not supported. Only POST requests are supported
 511 | No response_parts | 
 521 | No question count | 
-522 | The supplied count value is not supported | Note that our check currently only goes up to question 20
-601-682 | Supplied answer for question answer is empty | Note that our check currently only goes up to question 20
+522 | The supplied count value is not supported | 
+601-641 | Question answer is empty | Note that our check currently only goes up to question 20
+642-682 | Supplied answer for question is not correct | Note that our check currently only goes up to question 20
