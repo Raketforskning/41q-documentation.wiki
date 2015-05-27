@@ -165,7 +165,7 @@ Parameter | Data type | Description | Data
 `q1` | `int` | question 1 response | `1` or `2`
 `q2` | `int` | question 2 response | `1` or `2`
 `q..` | `int` | question .. response | `1` or `2` 
-`response_parts` | `string` | preferred returned information | `profile_code`, `title`, `description`, `jobs`, `famous_people`. Combined with a plus (e.g. `profile_code+title+description`)
+`response_parts` | `string` | preferred returned information | `title`, `description`, `jobs`, `famous_people`, `bars`. Combined with a plus (e.g. `title+description+bars`)
 
 **Request sample**
 
@@ -177,7 +177,7 @@ POST https://api.41q.com/v1/result.json
   "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
   "lang": "en", 
   "response_format": "json", 
-  "response_parts": "profile_code+title+description+jobs+famous_people",
+  "response_parts": "title+description+jobs+famous_people",
   "q1": 2,
   "q2": 1,
   "q3": 1,
@@ -197,7 +197,7 @@ POST https://api.41q.com/v1/result.xml
   <client_secret>d41d8cd98f00b204e9800998ecf8427e</client_secret>
   <lang>en</lang>
   <response_format>xml</response_format>
-  <response_parts>profile_code+title+description+jobs+famous_people</response_parts>
+  <response_parts>title+description+jobs+famous_people</response_parts>
   <q1>2</q1>
   <q2>1</q2>
   <q3>1</q3>
@@ -213,7 +213,6 @@ POST https://api.41q.com/v1/result.xml
 JSON:
 ```JSON
 {
-    "profile_code": "12345678",
     "title": "Harmony-seeking Idealist",
     "description": "Quietly forceful, original and sensitive. [More text]. Likely to be individualistic, rather than leading or following.",
     "jobs": "Counselors, [more jobs], social workers.",
@@ -230,7 +229,6 @@ XML:
 ```XML
 <?xml version="1.0" encoding="utf-8"?>
 <result>
-    <profile_code>12345678</profile_code>
     <title>Harmony-seeking Idealist</title>
     <description>Quietly forceful, original and sensitive. [More text]. Likely to be individualistic, rather than leading or following.</description>
     <jobs>Counselors, [more jobs], social workers.</jobs>
