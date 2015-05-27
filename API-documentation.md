@@ -78,22 +78,22 @@ JSON:
 {
     "1": {
         "no": 1,
-        "question": "At a party, do you",
-        "answers": {
+        "question": "At a party, do you", // question
+        "answers": { // answer
             "1": {
                 "no": 1,
                 "answer": "interact with many, including strangers",
                 "help": {
-                    "head": "Interact with many, including strangers",
-                    "text": "You become a social butterfly and socialize with as many people as you can."
+                    "head": "Interact with many, including strangers", // help_head
+                    "text": "You become a social butterfly and socialize with as many people as you can." // help_text
                 }
             },
             "2": {
                 "no": 2,
                 "answer": "interact with a few, known to you",
                 "help": {
-                    "head": "Interact with a few, known to you",
-                    "text": "You choose to mingle only with those people at the party whom you already know and feel comfortable with."
+                    "head": "Interact with a few, known to you", // help_head
+                    "text": "You choose to mingle only with those people at the party whom you already know and feel comfortable with." // help_text
                 }
             }
         }
@@ -213,15 +213,23 @@ POST https://api.41q.com/v1/result.xml
 JSON:
 ```JSON
 {
-    "title": "Harmony-seeking Idealist",
-    "description": "Quietly forceful, original and sensitive. [More text]. Likely to be individualistic, rather than leading or following.",
-    "jobs": "Counselors, [more jobs], social workers.",
-    "famous_people": [
+    "title": "Harmony-seeking Idealist", // title
+    "description": "Quietly forceful, original and sensitive. [More text]. Likely to be individualistic, rather than leading or following.", // description
+    "jobs": "Counselors, [more jobs], social workers.", // jobs
+    "famous_people": [ // famous_people
         {"name": "Adam Sandler", "occupation": "actor and comedian"},
         {"name": "Gillian Anderson", "occupation": "actress"},
         ..
         {"name": "Johann Wolfgang von Goethe", "occupation": "poet"}
-    ]
+    ],
+    "introvert": 3, // bars
+    "intuitive": 2, // bars
+    "feeling": 2, // bars
+    "perceiving": 5, // bars
+    "extrovert": 6, // bars
+    "sensing": 7, // bars
+    "thinking": 7, // bars
+    "judging": 4 // bars
 }
 ```
 
@@ -247,6 +255,14 @@ XML:
             <occupation>poet</occupation>
         </person>
     </famous_people>
+    <introvert>3</introvert>
+    <intuitive>2</intuitive>
+    <feeling>2</feeling>
+    <perceiving>5</perceiving>
+    <extrovert>6</extrovert>
+    <sensing>7</sensing>
+    <thinking>7</thinking>
+    <judging>4</judging>
 </result>
 ```
 
