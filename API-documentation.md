@@ -5,7 +5,7 @@ This document describes how the API for the 41Q Personality Test website can be 
 
 Access is currently manually granted by the 41Q team. The Client ID and Client Secret will manually be sent to you.
 
-There are currently no hard limits for requests, but soft limits may apply.
+There are currently no hard limits for requests (unless our agreement says otherwise), but soft limits may apply.
 
 ## 2. General request information
 
