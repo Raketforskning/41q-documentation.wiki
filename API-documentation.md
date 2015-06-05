@@ -3,9 +3,9 @@ This document describes how the API for the 41Q Personality Test website can be 
 
 ## 1. Access
 
-Access is currently manually granted by the 41Q team. The Client ID and Client Secret will manually be sent to you.
+Access is currently manually granted by the 41Q team. The Client ID and Client Secret and Client Public Key will manually be sent to you.
 
-There are currently no hard limits for requests (unless our agreement says otherwise), but soft limits may apply.
+Individual hard request limits are applied per account.
 
 ## 2. General request information
 
@@ -18,16 +18,19 @@ All endpoints can be reached through `HTTP POST` at the base URL: `https://api.4
 All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `https://api.41q.com/v1/questions.json` (_please note that `json` and `xml` is the only supported format at the moment_).
 
 ### 2.3 Base parameters
-All requests should include the following parameters:
+All requests should include the following parameters:*
 
 Parameter | Data type | Description | Data
 ----------|-----------|-------------|---------
 `client_id` | `string` | a unique client ID | 
-`client_secret` | `string` | a unique and private secret key | 
+`client_secret` | `string` | a private secret key | *
+`client_public_key` | `string` | a public key | *
 `lang` | `string` | preferred language of response | ISO 3166-1 alpha-2, e.g. `en` or `se`. _Please note that `en` is the only supported language at the moment_
 `response_format` | `string` | preferred format of the response | `json`, `xml` or `html`. _Please note that `json` and `xml` is the only supported format at the moment_
 
-All parameters are required.
+All parameters are required except for `client_secret` and `client_public_key`.*
+
+*&nbsp;`client_secret` should only be used in backend code where only you have access to the secret. `client_public_key` can be used on either backend or frontend, but its intented use is for frontend code where users can find it (e.g. when using the Javascript SDK). Only one of them should be specified when making requests.
 
 ## 3. Endpoints 
 
@@ -278,24 +281,29 @@ This is a list of the currently implemented error codes. You will get a response
 ```JSON
 {
     "error": true,
-    "code": 100,
-    "text": "No client_id and client_secret match"
+    "code": 101,
+    "text": "No client_id and client_secret/client_public_key match"
 }
 ```
 
+_The endpoint `/result` may have an `answers` property which contains a code that can be saved by the user for a future request._
+
 Code | Error | Explanation
 -----|-------|------------
-100 | No client_id and client_secret match | You supplied a client_id and a client_secret that is not registered at our end.
+101 | No client_id and client_secret/client_public_key match | You supplied a client_id and a client_secret/client_public_key that is not registered at our end.
 200 | No input format supplied | 
 201 | The supplied input format is not supported | 
 210 | No client_id supplied | 
-220 | No client_secret supplied | 
+221 | No client_secret or client_public_key supplied | 
+225 | No origin specified | 
+226 | No origin match | 
 230 | No lang supplied | 
 231 | The supplied lang value is not supported | 
 240 | No response_format supplied | 
 241 | The supplied response_format value is not supported | 
 250 | No action supplied | 
 251 | The supplied action is not supported | 
+260 | Limit of X requests every Y has been reached. Next request can be made in Z seconds | 
 404 | This URL does not exist | The requested URL does not exist.
 405 | This method is not supported | The request method is not supported. Only POST requests are supported
 511 | No response_parts | 
