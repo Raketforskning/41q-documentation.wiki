@@ -11,11 +11,11 @@ Individual hard request limits are applied per account.
 
 ### 2.1 Base URL
 
-All endpoints can be reached through `HTTP POST` at the base URL: `https://api.41q.com`, with the API version number specified as first part of the URI. E.g.: `https://api.41q.com/v1`
+All endpoints can be reached through `HTTP POST` at the base URL: `https://www.41q.com`, with the API version number specified as first part of the URI. E.g.: `https://www.41q.com/v1`
 
 ### 2.2 Input format
 
-All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `https://api.41q.com/v1/questions.json` (_please note that `json` and `xml` is the only supported format at the moment_).
+All URLs should end with the input format (`json`, `xml` or `html`). E.g.: `https://www.41q.com/v1/questions.json` (_please note that `json` and `xml` is the only supported format at the moment_).
 
 ### 2.3 Base parameters
 All requests should include the following parameters:*
@@ -49,7 +49,7 @@ Parameter | Data type | Description | Data
 
 JSON:
 ```JSON
-POST https://api.41q.com/v1/questions.json
+POST https://www.41q.com/v1/questions.json
 {
   "client_id": "YOURCLIENTID", 
   "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
@@ -62,7 +62,7 @@ POST https://api.41q.com/v1/questions.json
 
 XML:
 ```XML
-POST https://api.41q.com/v1/questions.xml
+POST https://www.41q.com/v1/questions.xml
 <?xml version='1.0' standalone='yes'?>
 <request>
   <client_id>YOURCLIENTID</client_id>
@@ -174,7 +174,7 @@ Parameter | Data type | Description | Data
 
 JSON:
 ```JSON
-POST https://api.41q.com/v1/result.json
+POST https://www.41q.com/v1/result.json
 {
   "client_id": "YOURCLIENTID", 
   "client_secret": "d41d8cd98f00b204e9800998ecf8427e", 
@@ -193,7 +193,7 @@ POST https://api.41q.com/v1/result.json
 
 XML:
 ```XML
-POST https://api.41q.com/v1/result.xml
+POST https://www.41q.com/v1/result.xml
 <?xml version='1.0' standalone='yes'?>
 <request>
   <client_id>YOURCLIENTID</client_id>
