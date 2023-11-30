@@ -4,7 +4,7 @@ The following code can be used to quickly get started with the questions
 ```PHP
 <?php
 
-$url = 'http://api.41q.com/v1/';
+$url = 'https://www.41q.com/v1/';
 
 // Setup questions
 $config = new stdClass;
